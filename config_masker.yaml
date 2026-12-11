@@ -1,0 +1,22 @@
+name: QMAP
+version: 0.1
+
+training:
+  lr: 0.0001
+  batch_size: 1
+  virtual_batch_size: 16
+
+  epochs: 100
+
+  save_dir: .
+  version_name: qmap_dg_lmb0_mse_64
+  task: MSE
+  alpha: 64
+
+  resume: true
+  ckpt: lightning_logs/qmap_dg_lmb0_mse_64/checkpoints/epoch=74-step=223050.ckpt
+  coder: lightning_logs/dhvc_dg_lmb0/checkpoints/epoch=49-step=253815.ckpt
+
+dataset:
+  max_frames: 4
+  patch_size: [512, 512]

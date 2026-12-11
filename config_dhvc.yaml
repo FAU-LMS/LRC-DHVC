@@ -1,0 +1,35 @@
+name: DHVC
+version: 0.1
+
+training:
+  lr: 0.0001
+  stage: 1
+  batch_size: 4
+  
+  epochs: 7
+
+  save_dir: .
+  version_name: dhvc_dg_lmb0_blur
+
+  resume: false
+  ckpt: null #"lightning_logs/dhvc_dg_lmb0_blur/checkpoints/epoch=6-step=113071.ckpt" #+4807
+  reset_avg: false
+  sft: false
+
+  loss:
+    alpha: 0.001
+    beta: 6
+    gamma: 0.002
+
+  qmap_config:
+    fading_prob: 0.3
+    fading_diff: [0.2, 1.]
+    num_objects: [3, 10]
+    objects_size: [15, 100]
+    temporal_change: 0.1
+    temporal_shift: 15
+    blur_strength: 3.
+
+dataset:
+  max_frames: 3
+  patch_size: [256, 256]

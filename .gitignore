@@ -1,0 +1,9 @@
+*.pyc
+*.o*[0-9]
+*.pth.tar
+*.png
+
+lightning_logs
+checkpoints
+cache
+runs
